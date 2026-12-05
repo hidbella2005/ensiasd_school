@@ -4,10 +4,10 @@ access_ensiasd_program_manager,ensiasd.program manager,model_ensiasd_program,ens
 access_ensiasd_module_user,ensiasd.module user,model_ensiasd_module,ensiasd_school.group_school_user,1,0,0,0
 access_ensiasd_module_manager,ensiasd.module manager,model_ensiasd_module,ensiasd_school.group_school_manager,1,1,1,1
 access_ensiasd_student_manager,ensiasd.student manager,model_ensiasd_student,ensiasd_school.group_school_manager,1,1,1,1
-access_ensiasd_teacher_manager,ensiasd.teacher,model_ensiasd.teacher,ensiasd_school.group_school_manager,1,1,1,1
+access_ensiasd_teacher_manager,ensiasd.teacher manager,model_ensiasd_teacher,ensiasd_school.group_school_manager,1,1,1,1
 access_ensiasd_schedule_user,ensiasd.schedule user,model_ensiasd_schedule,ensiasd_school.group_school_user,1,0,0,0
 access_ensiasd_schedule_manager,ensiasd.schedule manager,model_ensiasd_schedule,ensiasd_school.group_school_manager,1,1,1,1
 access_ensiasd_assessment_user,ensiasd.assessment user,model_ensiasd_assessment,ensiasd_school.group_school_user,1,0,0,0
 access_ensiasd_assessment_manager,ensiasd.assessment manager,model_ensiasd_assessment,ensiasd_school.group_school_manager,1,1,1,1
-access_ensiasd_grade_manager,ensiasd.grade,model_ensiasd.grade,ensiasd_school.group_school_manager,1,1,1,1
-access_ensiasd_module_result_manager,ensiasd.module.result,model_ensiasd_module_result,ensiasd_school.group_school_manager,1,1,1,1
+access_ensiasd_grade_manager,ensiasd.grade manager,model_ensiasd_grade,ensiasd_school.group_school_manager,1,1,1,1
+access_ensiasd_module_result_manager,ensiasd.module.result manager,model_ensiasd_module_result,ensiasd_school.group_school_manager,1,1,1,1

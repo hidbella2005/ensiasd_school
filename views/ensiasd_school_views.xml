@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ensiasd_program_list" model="ir.ui.view">
+        <field name="name">ensiasd.program.list</field>
+        <field name="model">ensiasd.program</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_program_form" model="ir.ui.view">
+        <field name="name">ensiasd.program.form</field>
+        <field name="model">ensiasd.program</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="module_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_module_list" model="ir.ui.view">
+        <field name="name">ensiasd.module.list</field>
+        <field name="model">ensiasd.module</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="program_ids" widget="many2many_tags"/>
+                <field name="teacher_ids" widget="many2many_tags"/>
+                <field name="credits"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_module_form" model="ir.ui.view">
+        <field name="name">ensiasd.module.form</field>
+        <field name="model">ensiasd.module</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="credits"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="program_ids" widget="many2many_tags"/>
+                        <field name="teacher_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_student_list" model="ir.ui.view">
+        <field name="name">ensiasd.student.list</field>
+        <field name="model">ensiasd.student</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="registration_number"/>
+                <field name="name"/>
+                <field name="program_id"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="enrollment_date"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_student_form" model="ir.ui.view">
+        <field name="name">ensiasd.student.form</field>
+        <field name="model">ensiasd.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="registration_number"/>
+                        <field name="name"/>
+                        <field name="program_id"/>
+                        <field name="enrollment_date"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="email"/>
+                        <field name="phone"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_teacher_list" model="ir.ui.view">
+        <field name="name">ensiasd.teacher.list</field>
+        <field name="model">ensiasd.teacher</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="staff_number"/>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="module_ids" widget="many2many_tags"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_teacher_form" model="ir.ui.view">
+        <field name="name">ensiasd.teacher.form</field>
+        <field name="model">ensiasd.teacher</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="staff_number"/>
+                        <field name="name"/>
+                        <field name="email"/>
+                        <field name="phone"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="module_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_schedule_list" model="ir.ui.view">
+        <field name="name">ensiasd.schedule.list</field>
+        <field name="model">ensiasd.schedule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="day_of_week"/>
+                <field name="start_hour"/>
+                <field name="end_hour"/>
+                <field name="program_id"/>
+                <field name="module_id"/>
+                <field name="teacher_id"/>
+                <field name="room"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_schedule_form" model="ir.ui.view">
+        <field name="name">ensiasd.schedule.form</field>
+        <field name="model">ensiasd.schedule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="day_of_week"/>
+                        <field name="start_hour"/>
+                        <field name="end_hour"/>
+                        <field name="room"/>
+                    </group>
+                    <group>
+                        <field name="program_id"/>
+                        <field name="module_id"/>
+                        <field name="teacher_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_assessment_list" model="ir.ui.view">
+        <field name="name">ensiasd.assessment.list</field>
+        <field name="model">ensiasd.assessment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="assessment_type"/>
+                <field name="date"/>
+                <field name="start_hour"/>
+                <field name="end_hour"/>
+                <field name="program_id"/>
+                <field name="module_id"/>
+                <field name="supervisor_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_assessment_form" model="ir.ui.view">
+        <field name="name">ensiasd.assessment.form</field>
+        <field name="model">ensiasd.assessment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="assessment_type"/>
+                        <field name="date"/>
+                        <field name="start_hour"/>
+                        <field name="end_hour"/>
+                        <field name="room"/>
+                    </group>
+                    <group>
+                        <field name="program_id"/>
+                        <field name="module_id"/>
+                        <field name="supervisor_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_grade_list" model="ir.ui.view">
+        <field name="name">ensiasd.grade.list</field>
+        <field name="model">ensiasd.grade</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="assessment_id"/>
+                <field name="score"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_grade_form" model="ir.ui.view">
+        <field name="name">ensiasd.grade.form</field>
+        <field name="model">ensiasd.grade</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="student_id"/>
+                        <field name="assessment_id"/>
+                        <field name="score"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_module_result_list" model="ir.ui.view">
+        <field name="name">ensiasd.module.result.list</field>
+        <field name="model">ensiasd.module.result</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="module_id"/>
+                <field name="control_average"/>
+                <field name="exam_score"/>
+                <field name="final_score"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_module_result_form" model="ir.ui.view">
+        <field name="name">ensiasd.module.result.form</field>
+        <field name="model">ensiasd.module.result</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="student_id"/>
+                        <field name="module_id"/>
+                        <field name="control_average"/>
+                        <field name="exam_score"/>
+                        <field name="final_score"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ensiasd_program" model="ir.actions.act_window">
+        <field name="name">Programs</field>
+        <field name="res_model">ensiasd.program</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ensiasd_module" model="ir.actions.act_window">
+        <field name="name">Modules</field>
+        <field name="res_model">ensiasd.module</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ensiasd_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">ensiasd.student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ensiasd_teacher" model="ir.actions.act_window">
+        <field name="name">Teachers</field>
+        <field name="res_model">ensiasd.teacher</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ensiasd_schedule" model="ir.actions.act_window">
+        <field name="name">Teaching Schedules</field>
+        <field name="res_model">ensiasd.schedule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ensiasd_assessment" model="ir.actions.act_window">
+        <field name="name">Assessments</field>
+        <field name="res_model">ensiasd.assessment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ensiasd_grade" model="ir.actions.act_window">
+        <field name="name">Assessment Grades</field>
+        <field name="res_model">ensiasd.grade</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ensiasd_module_result" model="ir.actions.act_window">
+        <field name="name">Final Module Results</field>
+        <field name="res_model">ensiasd.module.result</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_ensiasd_school_root" name="ENSIASD School"
+              sequence="35" groups="ensiasd_school.group_school_user"/>
+    <menuitem id="menu_ensiasd_academic" name="Academic Data"
+              parent="menu_ensiasd_school_root" sequence="10"/>
+    <menuitem id="menu_ensiasd_student" name="Students"
+              parent="menu_ensiasd_academic" action="action_ensiasd_student" sequence="10"/>
+    <menuitem id="menu_ensiasd_teacher" name="Teachers"
+              parent="menu_ensiasd_academic" action="action_ensiasd_teacher" sequence="20"/>
+    <menuitem id="menu_ensiasd_program" name="Programs"
+              parent="menu_ensiasd_academic" action="action_ensiasd_program" sequence="30"/>
+    <menuitem id="menu_ensiasd_module" name="Modules"
+              parent="menu_ensiasd_academic" action="action_ensiasd_module" sequence="40"/>
+    <menuitem id="menu_ensiasd_schedule" name="Teaching Schedules"
+              parent="menu_ensiasd_school_root" action="action_ensiasd_schedule" sequence="20"/>
+    <menuitem id="menu_ensiasd_assessment" name="Assessments"
+              parent="menu_ensiasd_school_root" action="action_ensiasd_assessment" sequence="30"/>
+    <menuitem id="menu_ensiasd_grade" name="Assessment Grades"
+              parent="menu_ensiasd_school_root" action="action_ensiasd_grade" sequence="40"/>
+    <menuitem id="menu_ensiasd_module_result" name="Final Module Results"
+              parent="menu_ensiasd_school_root" action="action_ensiasd_module_result" sequence="50"/>
+</odoo>
